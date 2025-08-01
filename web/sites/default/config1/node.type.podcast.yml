@@ -1,0 +1,10 @@
+langcode: es
+status: true
+dependencies: {  }
+name: Podcast
+type: podcast
+description: 'Tipo de contenido para podcasts de la emisora'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: true

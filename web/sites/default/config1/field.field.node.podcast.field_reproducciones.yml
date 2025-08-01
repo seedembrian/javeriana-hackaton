@@ -1,0 +1,24 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reproducciones
+    - node.type.podcast
+id: node.podcast.field_reproducciones
+field_name: field_reproducciones
+entity_type: node
+bundle: podcast
+label: Reproducciones
+description: 'Número de reproducciones del podcast'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ' reproducciones'
+field_type: integer

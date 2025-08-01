@@ -1,0 +1,82 @@
+{
+  "content_type": "noticia",
+  "name": "Noticia",
+  "description": "Tipo de contenido para noticias de la emisora",
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Título",
+      "required": true,
+      "description": "Título de la noticia"
+    },
+    "field_categoria": {
+      "type": "select",
+      "label": "Categoría",
+      "required": true,
+      "options": [
+        {"value": "actualidad", "label": "Actualidad"},
+        {"value": "debate", "label": "Debate"},
+        {"value": "universidad", "label": "Universidad"},
+        {"value": "institucional", "label": "Institucional"},
+        {"value": "cultural", "label": "Cultural"},
+        {"value": "deportivo", "label": "Deportivo"}
+      ]
+    },
+    "field_imagen_destacada": {
+      "type": "image",
+      "label": "Imagen Destacada",
+      "required": true,
+      "settings": {
+        "file_extensions": ["png", "gif", "jpg", "jpeg"],
+        "max_filesize": "2 MB",
+        "max_resolution": "1920x1080",
+        "min_resolution": "800x600"
+      }
+    },
+    "field_contenido": {
+      "type": "text_with_summary",
+      "label": "Contenido",
+      "required": true,
+      "description": "Contenido completo de la noticia",
+      "settings": {
+        "display_summary": true,
+        "required_summary": false
+      }
+    },
+    "field_tiempo_lectura": {
+      "type": "integer",
+      "label": "Tiempo de Lectura",
+      "required": false,
+      "description": "Tiempo estimado de lectura en minutos",
+      "settings": {
+        "min": 1,
+        "max": 60,
+        "suffix": " min de lectura"
+      }
+    },
+    "field_destacado": {
+      "type": "boolean",
+      "label": "Destacado",
+      "required": false,
+      "default": false,
+      "description": "Marcar si la noticia debe aparecer destacada"
+    },
+    "created": {
+      "type": "datetime",
+      "label": "Fecha de publicación",
+      "readonly": true
+    },
+    "changed": {
+      "type": "datetime",
+      "label": "Última modificación",
+      "readonly": true
+    }
+  },
+  "api_endpoints": {
+    "list": "/api/noticias",
+    "single": "/api/noticias/{id}",
+    "featured": "/api/noticias/destacadas",
+    "by_category": "/api/noticias/categoria/{categoria}",
+    "recent": "/api/noticias/recientes"
+  }
+}

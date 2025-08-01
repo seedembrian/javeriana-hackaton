@@ -1,0 +1,10 @@
+langcode: es
+status: true
+dependencies: {  }
+name: Noticia
+type: noticia
+description: 'Tipo de contenido para noticias de la emisora'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: true

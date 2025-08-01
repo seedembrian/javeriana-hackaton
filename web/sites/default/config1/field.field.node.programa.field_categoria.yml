@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categoria
+    - node.type.programa
+id: node.programa.field_categoria
+field_name: field_categoria
+entity_type: node
+bundle: programa
+label: Categoría
+description: 'Categoría del programa'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

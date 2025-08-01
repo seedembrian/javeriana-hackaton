@@ -1,0 +1,10 @@
+services:
+  react_drupal.microsite_manager:
+    class: Drupal\react_drupal\Service\MicrositeManager
+    arguments: ['@database', '@entity_type.manager', '@file_system', '@logger.factory', '@messenger', '@path.validator', '@router.builder']
+    
+  react_drupal.route_subscriber:
+    class: Drupal\react_drupal\Routing\MicrositeRouteSubscriber
+    arguments: ['@database']
+    tags:
+      - { name: event_subscriber }

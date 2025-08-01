@@ -1,0 +1,26 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_archivo_audio
+    - node.type.podcast
+  module:
+    - file
+id: node.podcast.field_archivo_audio
+field_name: field_archivo_audio
+entity_type: node
+bundle: podcast
+label: 'Archivo de Audio'
+description: 'Archivo MP3 del podcast'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  file_directory: 'podcasts/audio/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'mp3 wav ogg'
+  max_filesize: '50 MB'
+  description_field: false
+  handler: 'default:file'
+  handler_settings: {  }
+field_type: file

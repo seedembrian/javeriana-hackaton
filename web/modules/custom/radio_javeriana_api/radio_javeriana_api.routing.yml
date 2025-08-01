@@ -1,0 +1,47 @@
+radio_javeriana_api.programas_destacados:
+  path: '/api/programas/destacados'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::programasDestacados'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+radio_javeriana_api.noticias_destacadas:
+  path: '/api/noticias/destacadas'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::noticiasDestacadas'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+radio_javeriana_api.podcasts_destacados:
+  path: '/api/podcasts/destacados'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::podcastsDestacados'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+radio_javeriana_api.programas_categoria:
+  path: '/api/programas/categoria/{categoria}'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::programasPorCategoria'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+radio_javeriana_api.noticias_categoria:
+  path: '/api/noticias/categoria/{categoria}'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::noticiasPorCategoria'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+radio_javeriana_api.podcasts_populares:
+  path: '/api/podcasts/populares'
+  defaults:
+    _controller: '\Drupal\radio_javeriana_api\Controller\RadioJaverianaApiController::podcastsPopulares'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'

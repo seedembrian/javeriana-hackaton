@@ -1,0 +1,86 @@
+{
+  "content_type": "podcast",
+  "name": "Podcast",
+  "description": "Tipo de contenido para podcasts de la emisora",
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Título",
+      "required": true,
+      "description": "Nombre del podcast"
+    },
+    "field_imagen_destacada": {
+      "type": "image",
+      "label": "Imagen Destacada",
+      "required": true,
+      "settings": {
+        "file_extensions": ["png", "gif", "jpg", "jpeg"],
+        "max_filesize": "2 MB",
+        "max_resolution": "1920x1080",
+        "min_resolution": "800x600"
+      }
+    },
+    "field_descripcion": {
+      "type": "textarea",
+      "label": "Descripción",
+      "required": true,
+      "description": "Descripción del podcast"
+    },
+    "field_duracion": {
+      "type": "integer",
+      "label": "Duración",
+      "required": true,
+      "description": "Duración del podcast en minutos",
+      "settings": {
+        "min": 1,
+        "max": 300,
+        "suffix": " min"
+      }
+    },
+    "field_reproducciones": {
+      "type": "integer",
+      "label": "Reproducciones",
+      "required": false,
+      "default": 0,
+      "description": "Número de reproducciones del podcast",
+      "settings": {
+        "min": 0,
+        "suffix": " reproducciones"
+      }
+    },
+    "field_archivo_audio": {
+      "type": "file",
+      "label": "Archivo de Audio",
+      "required": true,
+      "description": "Archivo MP3 del podcast",
+      "settings": {
+        "file_extensions": ["mp3", "wav", "ogg"],
+        "max_filesize": "50 MB"
+      }
+    },
+    "field_destacado": {
+      "type": "boolean",
+      "label": "Destacado",
+      "required": false,
+      "default": false,
+      "description": "Marcar si el podcast debe aparecer destacado"
+    },
+    "created": {
+      "type": "datetime",
+      "label": "Fecha de publicación",
+      "readonly": true
+    },
+    "changed": {
+      "type": "datetime",
+      "label": "Última modificación",
+      "readonly": true
+    }
+  },
+  "api_endpoints": {
+    "list": "/api/podcasts",
+    "single": "/api/podcasts/{id}",
+    "featured": "/api/podcasts/destacados",
+    "popular": "/api/podcasts/populares",
+    "recent": "/api/podcasts/recientes"
+  }
+}

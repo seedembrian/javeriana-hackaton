@@ -1,0 +1,4 @@
+administer react drupal:
+  title: 'Administer React Drupal'
+  description: 'Allow users to manage React microsites'
+  restrict access: true

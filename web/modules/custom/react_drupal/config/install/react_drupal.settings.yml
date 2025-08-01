@@ -1,0 +1,6 @@
+max_file_size: 5242880  # 5MB
+cleanup_temp_files: true
+allowed_extensions:
+  - zip
+default_iframe_height: '100vh'
+default_iframe_width: '100%'

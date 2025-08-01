@@ -1,0 +1,6 @@
+react_drupal.admin:
+  title: 'React Drupal'
+  description: 'Gestionar micrositios React integrados en Drupal'
+  route_name: react_drupal.microsites
+  parent: system.admin_structure
+  weight: 50

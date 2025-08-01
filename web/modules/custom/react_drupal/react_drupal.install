@@ -1,0 +1,148 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the React Drupal module.
+ */
+
+use Drupal\Core\File\FileSystemInterface;
+
+/**
+ * Implements hook_install().
+ */
+function react_drupal_install() {
+  $file_system = \Drupal::service('file_system');
+  
+  // Crear directorio público para micrositios
+  $microsites_dir = 'public://react_microsites';
+  $file_system->prepareDirectory($microsites_dir, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+  
+  // Crear tabla para micrositios
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('react_drupal_microsites')) {
+    $schema->createTable('react_drupal_microsites', [
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'name' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+        ],
+        'machine_name' => [
+          'type' => 'varchar',
+          'length' => 128,
+          'not null' => TRUE,
+        ],
+        'description' => [
+          'type' => 'text',
+          'size' => 'medium',
+          'not null' => FALSE,
+        ],
+        'path' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+        ],
+        'directory' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+        ],
+        'index_file' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+          'default' => 'index.html',
+        ],
+        'content_type' => [
+          'type' => 'varchar',
+          'length' => 128,
+          'not null' => FALSE,
+        ],
+        'created' => [
+          'type' => 'int',
+          'not null' => TRUE,
+          'default' => 0,
+        ],
+        'updated' => [
+          'type' => 'int',
+          'not null' => TRUE,
+          'default' => 0,
+        ],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => [
+        'machine_name' => ['machine_name'],
+        'path' => ['path'],
+      ],
+      'indexes' => [
+        'content_type' => ['content_type'],
+      ],
+    ]);
+    
+    \Drupal::logger('react_drupal')->notice('Tabla de micrositios creada.');
+  }
+
+  // Set default configuration
+  $config = \Drupal::configFactory()->getEditable('react_drupal.settings');
+  $config->set('max_file_size', 5242880); // 5MB
+  $config->set('cleanup_temp_files', TRUE);
+  $config->save();
+
+  \Drupal::messenger()->addStatus(t('React Drupal module has been installed successfully. Visit the <a href="@url">configuration page</a> to start managing React microsites.', [
+    '@url' => \Drupal\Core\Url::fromRoute('react_drupal.microsites')->toString(),
+  ]));
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function react_drupal_uninstall() {
+  // Eliminar tabla de micrositios
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('react_drupal_microsites')) {
+    $schema->dropTable('react_drupal_microsites');
+    \Drupal::logger('react_drupal')->notice('Tabla de micrositios eliminada.');
+  }
+
+  // Eliminar configuración
+  \Drupal::configFactory()->getEditable('react_drupal.settings')->delete();
+  
+  \Drupal::messenger()->addStatus(t('React Drupal module has been uninstalled successfully.'));
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function react_drupal_requirements($phase) {
+  $requirements = [];
+
+  if ($phase == 'runtime') {
+    $microsites_dir = 'public://react_microsites';
+    $file_system = \Drupal::service('file_system');
+    
+    if (!$file_system->prepareDirectory($microsites_dir, FileSystemInterface::CREATE_DIRECTORY)) {
+      $requirements['react_drupal_directory'] = [
+        'title' => t('React Drupal microsites directory'),
+        'value' => t('Not writable'),
+        'description' => t('The React microsites directory %directory is not writable.', [
+          '%directory' => $microsites_dir,
+        ]),
+        'severity' => REQUIREMENT_ERROR,
+      ];
+    }
+    else {
+      $requirements['react_drupal_directory'] = [
+        'title' => t('React Drupal microsites directory'),
+        'value' => t('Writable'),
+        'severity' => REQUIREMENT_OK,
+      ];
+    }
+  }
+
+  return $requirements;
+}

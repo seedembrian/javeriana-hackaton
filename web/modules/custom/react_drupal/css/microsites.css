@@ -1,0 +1,202 @@
+/**
+ * Estilos para la gestión de micrositios React
+ */
+
+.microsites-form {
+  max-width: 1200px;
+}
+
+.microsites-form .form-item {
+  margin-bottom: 1rem;
+}
+
+.microsites-form .form-item label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.microsites-form .form-item input[type="text"],
+.microsites-form .form-item input[type="url"],
+.microsites-form .form-item textarea,
+.microsites-form .form-item select {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.microsites-form .form-item textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.microsites-form .form-item .description {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.microsites-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+}
+
+.microsites-table th,
+.microsites-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.microsites-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.microsites-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.microsites-table .operations {
+  white-space: nowrap;
+}
+
+.microsites-table .operations a {
+  margin-right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.microsites-table .operations a:hover {
+  background-color: #0056b3;
+}
+
+.microsites-table .operations a.delete {
+  background-color: #dc3545;
+}
+
+.microsites-table .operations a.delete:hover {
+  background-color: #c82333;
+}
+
+.microsite-status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+.microsite-status.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.microsite-status.inactive {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.microsite-preview {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 1rem;
+  background-color: #f8f9fa;
+}
+
+.microsite-preview iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+  border-radius: 4px;
+}
+
+.form-actions {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.form-actions .button {
+  margin-right: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.form-actions .button.primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.form-actions .button.primary:hover {
+  background-color: #0056b3;
+}
+
+.form-actions .button.secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.form-actions .button.secondary:hover {
+  background-color: #545b62;
+}
+
+.messages-container {
+  margin-bottom: 1rem;
+}
+
+.ajax-progress {
+  display: inline-block;
+  margin-left: 0.5rem;
+}
+
+.file-upload-progress {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+.file-upload-progress .progress-bar {
+  height: 20px;
+  background-color: #007bff;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.microsite-info {
+  background-color: #d1ecf1;
+  border: 1px solid #bee5eb;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.microsite-info h3 {
+  margin-top: 0;
+  color: #0c5460;
+}
+
+.microsite-info p {
+  margin-bottom: 0.5rem;
+  color: #0c5460;
+}
+
+.microsite-path {
+  font-family: monospace;
+  background-color: #f8f9fa;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid #dee2e6;
+}

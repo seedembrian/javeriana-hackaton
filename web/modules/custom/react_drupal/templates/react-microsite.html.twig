@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Template para renderizar micrositios React.
+ *
+ * Variables disponibles:
+ * - microsite_url: URL del micrositio.
+ * - microsite_name: Nombre del micrositio.
+ * - iframe_height: Altura del iframe.
+ * - iframe_width: Ancho del iframe.
+ * - iframe_title: Título del iframe.
+ * - iframe_class: Clase CSS del iframe.
+ */
+#}
+<div class="react-microsite-container" data-microsite="{{ microsite_name }}">
+  <iframe
+    src="{{ microsite_url }}"
+    width="{{ iframe_width }}"
+    height="{{ iframe_height }}"
+    title="{{ iframe_title }}"
+    class="{{ iframe_class }}"
+    frameborder="0"
+    allowfullscreen
+    loading="lazy">
+    <p>{{ 'Your browser does not support iframes. Please visit the microsite directly at'|t }} <a href="{{ microsite_url }}">{{ microsite_url }}</a></p>
+  </iframe>
+</div>

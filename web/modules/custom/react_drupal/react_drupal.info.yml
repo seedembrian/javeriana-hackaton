@@ -1,0 +1,10 @@
+name: 'React Drupal'
+type: module
+description: 'Módulo para gestionar micrositios React integrados en Drupal'
+core_version_requirement: ^9 || ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:system
+  - drupal:file
+  - drupal:user
+configure: react_drupal.microsites

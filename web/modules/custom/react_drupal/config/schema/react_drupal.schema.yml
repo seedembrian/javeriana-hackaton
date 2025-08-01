@@ -1,0 +1,22 @@
+react_drupal.settings:
+  type: config_object
+  label: 'React Drupal settings'
+  mapping:
+    max_file_size:
+      type: integer
+      label: 'Maximum file size for uploads'
+    cleanup_temp_files:
+      type: boolean
+      label: 'Clean up temporary files after processing'
+    allowed_extensions:
+      type: sequence
+      label: 'Allowed file extensions'
+      sequence:
+        type: string
+        label: 'File extension'
+    default_iframe_height:
+      type: string
+      label: 'Default iframe height'
+    default_iframe_width:
+      type: string
+      label: 'Default iframe width'

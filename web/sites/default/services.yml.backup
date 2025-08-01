@@ -1,0 +1,24 @@
+parameters:
+  cors.config:
+    enabled: true
+    allowedHeaders:
+      - x-csrf-token
+      - authorization
+      - content-type
+      - accept
+      - origin
+      - x-requested-with
+      - access-control-allow-origin
+    allowedMethods:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      - OPTIONS
+    allowedOrigins:
+      - '*'
+    allowedOriginsPatterns: []
+    exposedHeaders: false
+    maxAge: false
+    supportsCredentials: false

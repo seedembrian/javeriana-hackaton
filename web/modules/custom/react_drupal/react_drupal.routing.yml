@@ -1,0 +1,89 @@
+react_drupal.microsites:
+  path: '/admin/structure/react-drupal/microsites'
+  defaults:
+    _form: '\Drupal\react_drupal\Form\MicrositesForm'
+    _title: 'Micrositios React'
+  requirements:
+    _permission: 'administer react drupal'
+
+react_drupal.microsite_edit:
+  path: '/admin/structure/react-drupal/microsites/{microsite}/edit'
+  defaults:
+    _form: '\Drupal\react_drupal\Form\MicrositeEditForm'
+    _title: 'Editar micrositio'
+  requirements:
+    _permission: 'administer react drupal'
+
+react_drupal.microsite_delete:
+  path: '/admin/structure/react-drupal/microsites/{microsite}/delete'
+  defaults:
+    _form: '\Drupal\react_drupal\Form\MicrositeDeleteForm'
+    _title: 'Eliminar micrositio'
+  requirements:
+    _permission: 'administer react drupal'
+
+react_drupal.view_microsite:
+  path: '/react-microsite/{path}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::renderMicrosite'
+    _title: 'React Microsite'
+  requirements:
+    _permission: 'access content'
+    path: '.+'
+
+react_drupal.direct_microsite:
+  path: '/{microsite_name}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::renderMicrosite'
+    _title: 'React Microsite'
+  requirements:
+    _custom_access: '\Drupal\react_drupal\Controller\MicrositeController::checkMicrositeAccess'
+    microsite_name: '^(?!admin|node|user|taxonomy|system|react-microsite|core).*$'
+  options:
+    no_cache: TRUE
+    # Prioridad máxima para que se evalúe antes que cualquier otra ruta
+    _route_weight: 2000
+
+react_drupal.direct_microsite_subpath:
+  path: '/{microsite_name}/{subpath}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::renderMicrosite'
+    _title: 'React Microsite'
+  requirements:
+    _custom_access: '\Drupal\react_drupal\Controller\MicrositeController::checkMicrositeAccess'
+    microsite_name: '^(?!admin|node|user|taxonomy|system|react-microsite|core).*$'
+    subpath: '.+'
+  options:
+    no_cache: TRUE
+    # Prioridad alta para que se evalúe antes que otras rutas pero después de la ruta directa
+    _route_weight: 1900
+
+react_drupal.static_file:
+  path: '/react-microsite/{microsite_path}/{file_path}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::serveStaticFile'
+  requirements:
+    _permission: 'access content'
+    file_path: '.+'
+
+react_drupal.assets:
+  path: '/assets/{file_path}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::serveAsset'
+  requirements:
+    _permission: 'access content'
+    file_path: '.+'
+  options:
+    no_cache: TRUE
+    # Prioridad máxima para que se evalúe antes que cualquier otra ruta
+    _route_weight: 1000
+
+react_drupal.internal_routes:
+  path: '/{microsite_name}/{subpath}'
+  defaults:
+    _controller: '\Drupal\react_drupal\Controller\MicrositeController::handleInternalRoute'
+    subpath: ''
+  requirements:
+    _custom_access: '\Drupal\react_drupal\Controller\MicrositeController::checkMicrositeAccess'
+    microsite_name: '^(?!admin|node|user|taxonomy|system|react-microsite).*$'
+    subpath: '.*'

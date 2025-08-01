@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tiempo_lectura
+    - node.type.noticia
+id: node.noticia.field_tiempo_lectura
+field_name: field_tiempo_lectura
+entity_type: node
+bundle: noticia
+label: 'Tiempo de Lectura'
+description: 'Tiempo estimado de lectura en minutos'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: 60
+  prefix: ''
+  suffix: ' min de lectura'
+field_type: integer

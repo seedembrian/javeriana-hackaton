@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_equipo_periodistico
+    - node.type.programa
+id: node.programa.field_equipo_periodistico
+field_name: field_equipo_periodistico
+entity_type: node
+bundle: programa
+label: 'Equipo Periodístico'
+description: 'Nombre del equipo o presentadores del programa'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

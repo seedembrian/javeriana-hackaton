@@ -1,0 +1,147 @@
+<?php
+
+/**
+ * @file
+ * Módulo React Drupal para gestionar micrositios React integrados en Drupal.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function react_drupal_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.react_drupal':
+      return '<p>' . t('Este módulo permite gestionar micrositios React integrados en Drupal.') . '</p>';
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function react_drupal_theme() {
+  return [
+    'react_microsite' => [
+      'variables' => [
+        'microsite_url' => NULL,
+        'microsite_name' => NULL,
+        'iframe_height' => '100vh',
+        'iframe_width' => '100%',
+        'iframe_title' => 'React Microsite',
+        'iframe_class' => 'react-microsite-iframe',
+      ],
+      'template' => 'react-microsite',
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for react microsite templates.
+ *
+ * Default template: react-microsite.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - microsite_url: The URL of the microsite.
+ *   - microsite_name: The name of the microsite.
+ *   - iframe_height: Height of the iframe.
+ *   - iframe_width: Width of the iframe.
+ *   - iframe_title: Title attribute for the iframe.
+ *   - iframe_class: CSS class for the iframe.
+ */
+function template_preprocess_react_microsite(&$variables) {
+  // Asegurar que la URL del iframe siempre incluya el prefijo correcto
+  if (!empty($variables['microsite_url'])) {
+    $url = $variables['microsite_url'];
+    
+    // Si la URL no comienza con /react-microsite/, añadirlo
+    if (strpos($url, '/react-microsite/') !== 0 && strpos($url, 'http') !== 0) {
+      $variables['microsite_url'] = '/react-microsite/' . ltrim($url, '/');
+    }
+  }
+  
+  // Valores por defecto
+  $variables['iframe_height'] = $variables['iframe_height'] ?? '100vh';
+  $variables['iframe_width'] = $variables['iframe_width'] ?? '100%';
+  $variables['iframe_title'] = $variables['iframe_title'] ?? 'React Microsite';
+  $variables['iframe_class'] = $variables['iframe_class'] ?? 'react-microsite-iframe';
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function react_drupal_preprocess_html(&$variables) {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+  
+  // Si estamos en una ruta de micrositio, podemos servir el micrositio directamente
+  if (strpos($route_name, 'react_drupal.direct_microsite') === 0) {
+    $microsite_name = $route_match->getParameter('microsite_name');
+    $subpath = $route_match->getParameter('subpath');
+    
+    if ($microsite_name) {
+      $microsite_manager = \Drupal::service('react_drupal.microsite_manager');
+      $microsite = $microsite_manager->getMicrositeByPath($microsite_name);
+      
+      if ($microsite) {
+        // Aquí podríamos servir el micrositio directamente si es necesario
+        // Por ahora, solo añadimos información para debugging
+        $variables['attributes']['data-microsite'] = $microsite_name;
+        if ($subpath) {
+          $variables['attributes']['data-microsite-subpath'] = $subpath;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function react_drupal_page_attachments(array &$attachments) {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+  
+  // Añadir librerías específicas para micrositios
+  if (strpos($route_name, 'react_drupal') === 0) {
+    $attachments['#attached']['library'][] = 'react_drupal/microsite_renderer';
+  }
+}
+
+/**
+ * Implements hook_file_download().
+ */
+function react_drupal_file_download($uri) {
+  // Permitir acceso a archivos de micrositios
+  if (strpos($uri, 'public://react_microsites/') === 0) {
+    return [
+      'Content-Type' => \Drupal::service('file.mime_type.guesser')->guess($uri),
+      'Content-Length' => filesize(\Drupal::service('file_system')->realpath($uri)),
+    ];
+  }
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function react_drupal_requirements($phase) {
+  $requirements = [];
+  
+  if ($phase == 'runtime') {
+    $microsite_manager = \Drupal::service('react_drupal.microsite_manager');
+    $microsites = $microsite_manager->getAllMicrosites();
+    
+    $requirements['react_drupal_microsites'] = [
+      'title' => t('React Drupal Microsites'),
+      'value' => \Drupal::translation()->formatPlural(
+        count($microsites),
+        '1 microsite configured',
+        '@count microsites configured'
+      ),
+      'severity' => REQUIREMENT_INFO,
+    ];
+  }
+  
+  return $requirements;
+}

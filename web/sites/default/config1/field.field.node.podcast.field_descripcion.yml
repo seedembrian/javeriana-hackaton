@@ -1,0 +1,20 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descripcion
+    - node.type.podcast
+  module:
+    - text
+id: node.podcast.field_descripcion
+field_name: field_descripcion
+entity_type: node
+bundle: podcast
+label: Descripción
+description: 'Descripción del podcast'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

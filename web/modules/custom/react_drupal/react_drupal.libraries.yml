@@ -1,0 +1,19 @@
+microsites:
+  version: 1.x
+  css:
+    theme:
+      css/microsites.css: {}
+  js:
+    js/microsites.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+microsite_renderer:
+  version: 1.x
+  js:
+    js/microsite-renderer.js: {}
+  dependencies:
+    - core/drupal

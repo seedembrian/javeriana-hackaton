@@ -1,0 +1,72 @@
+{
+  "content_type": "programa",
+  "name": "Programa",
+  "description": "Tipo de contenido para programas de radio de la emisora",
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Título",
+      "required": true,
+      "description": "Nombre del programa"
+    },
+    "field_categoria": {
+      "type": "select",
+      "label": "Categoría",
+      "required": true,
+      "options": [
+        {"value": "actualidad", "label": "Actualidad"},
+        {"value": "debate", "label": "Debate"},
+        {"value": "universidad", "label": "Universidad"},
+        {"value": "institucional", "label": "Institucional"},
+        {"value": "cultural", "label": "Cultural"},
+        {"value": "deportivo", "label": "Deportivo"}
+      ]
+    },
+    "field_imagen_destacada": {
+      "type": "image",
+      "label": "Imagen Destacada",
+      "required": true,
+      "settings": {
+        "file_extensions": ["png", "gif", "jpg", "jpeg"],
+        "max_filesize": "2 MB",
+        "max_resolution": "1920x1080",
+        "min_resolution": "800x600"
+      }
+    },
+    "field_descripcion": {
+      "type": "textarea",
+      "label": "Descripción",
+      "required": true,
+      "description": "Descripción detallada del programa"
+    },
+    "field_equipo_periodistico": {
+      "type": "string",
+      "label": "Equipo Periodístico",
+      "required": false,
+      "description": "Nombre del equipo o presentadores del programa"
+    },
+    "field_destacado": {
+      "type": "boolean",
+      "label": "Destacado",
+      "required": false,
+      "default": false,
+      "description": "Marcar si el programa debe aparecer destacado"
+    },
+    "created": {
+      "type": "datetime",
+      "label": "Fecha de creación",
+      "readonly": true
+    },
+    "changed": {
+      "type": "datetime",
+      "label": "Última modificación",
+      "readonly": true
+    }
+  },
+  "api_endpoints": {
+    "list": "/api/programas",
+    "single": "/api/programas/{id}",
+    "featured": "/api/programas/destacados",
+    "by_category": "/api/programas/categoria/{categoria}"
+  }
+}

@@ -1,0 +1,10 @@
+name: 'Radio Javeriana API'
+type: module
+description: 'Módulo personalizado para APIs de Radio Javeriana'
+core_version_requirement: ^10 || ^11
+package: 'Radio Javeriana'
+dependencies:
+  - drupal:node
+  - drupal:views
+  - drupal:rest
+  - drupal:serialization

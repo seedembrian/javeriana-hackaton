@@ -1,0 +1,116 @@
+{
+  "api_examples": {
+    "programas": {
+      "endpoint": "/api/programas",
+      "method": "GET",
+      "response_example": {
+        "data": [
+          {
+            "id": "1",
+            "title": "Entre Líneas",
+            "type": "programa",
+            "categoria": "debate",
+            "imagen_destacada": "http://localhost/sites/default/files/programas/2024-08/entre-lineas.jpg",
+            "descripcion": "Análisis profundo y conversación inteligente sobre los temas que marcan la actualidad universitaria y nacional.",
+            "equipo_periodistico": "Equipo Periodístico",
+            "destacado": true,
+            "created": "2024-08-01T16:00:00",
+            "changed": "2024-08-01T16:00:00"
+          }
+        ],
+        "count": 1,
+        "timestamp": "2024-08-01T16:00:00"
+      }
+    },
+    "noticias": {
+      "endpoint": "/api/noticias",
+      "method": "GET",
+      "response_example": {
+        "data": [
+          {
+            "id": "2",
+            "title": "Radio Javeriana celebra 15 años conectando la comunidad universitaria",
+            "type": "noticia",
+            "categoria": "institucional",
+            "imagen_destacada": "http://localhost/sites/default/files/noticias/2024-08/radio-15-anos.jpg",
+            "contenido": "Un recorrido por la historia de nuestra emisora y los logros alcanzados en estas décadas al servicio de la educación y la cultura.",
+            "resumen": "Radio Javeriana celebra 15 años de historia",
+            "tiempo_lectura": 5,
+            "destacado": false,
+            "created": "2024-06-14T10:00:00",
+            "changed": "2024-06-14T10:00:00"
+          }
+        ],
+        "count": 1,
+        "timestamp": "2024-08-01T16:00:00"
+      }
+    },
+    "podcasts": {
+      "endpoint": "/api/podcasts",
+      "method": "GET",
+      "response_example": {
+        "data": [
+          {
+            "id": "3",
+            "title": "Cali Visible",
+            "type": "podcast",
+            "imagen_destacada": "http://localhost/sites/default/files/podcasts/2024-08/cali-visible.jpg",
+            "descripcion": "Observatorio Cali Visible",
+            "duracion": 31,
+            "reproducciones": 2340,
+            "archivo_audio": "http://localhost/sites/default/files/podcasts/audio/2024-08/cali-visible-ep1.mp3",
+            "destacado": true,
+            "created": "2024-08-01T15:00:00",
+            "changed": "2024-08-01T15:00:00"
+          }
+        ],
+        "count": 1,
+        "timestamp": "2024-08-01T16:00:00"
+      }
+    },
+    "individual_node": {
+      "endpoint": "/node/1?_format=json",
+      "method": "GET",
+      "response_example": {
+        "nid": [{"value": 1}],
+        "uuid": [{"value": "12345678-1234-1234-1234-123456789012"}],
+        "vid": [{"value": 1}],
+        "langcode": [{"value": "es"}],
+        "type": [{"target_id": "programa"}],
+        "revision_timestamp": [{"value": "2024-08-01T16:00:00+00:00"}],
+        "status": [{"value": true}],
+        "title": [{"value": "Entre Líneas"}],
+        "created": [{"value": "2024-08-01T16:00:00+00:00"}],
+        "changed": [{"value": "2024-08-01T16:00:00+00:00"}],
+        "field_categoria": [{"value": "debate"}],
+        "field_descripcion": [{"value": "Análisis profundo y conversación inteligente..."}],
+        "field_destacado": [{"value": true}],
+        "field_equipo_periodistico": [{"value": "Equipo Periodístico"}],
+        "field_imagen_destacada": [
+          {
+            "target_id": "1",
+            "alt": "Entre Líneas",
+            "title": "",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      }
+    }
+  },
+  "curl_examples": {
+    "get_all_programs": "curl -H 'Accept: application/json' http://localhost/api/programas",
+    "get_featured_programs": "curl -H 'Accept: application/json' http://localhost/api/programas/destacados",
+    "get_programs_by_category": "curl -H 'Accept: application/json' http://localhost/api/programas/categoria/debate",
+    "get_all_news": "curl -H 'Accept: application/json' http://localhost/api/noticias",
+    "get_featured_news": "curl -H 'Accept: application/json' http://localhost/api/noticias/destacadas",
+    "get_all_podcasts": "curl -H 'Accept: application/json' http://localhost/api/podcasts",
+    "get_popular_podcasts": "curl -H 'Accept: application/json' http://localhost/api/podcasts/populares",
+    "get_individual_node": "curl -H 'Accept: application/json' http://localhost/node/1?_format=json",
+    "create_new_program": "curl -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' --user admin:password -d '{\"type\":[{\"target_id\":\"programa\"}],\"title\":[{\"value\":\"Nuevo Programa\"}]}' http://localhost/node?_format=json"
+  },
+  "authentication": {
+    "basic_auth_example": "curl -H 'Accept: application/json' --user username:password http://localhost/api/programas",
+    "note": "Para operaciones POST, PATCH, DELETE se requiere autenticación y permisos apropiados"
+  }
+}

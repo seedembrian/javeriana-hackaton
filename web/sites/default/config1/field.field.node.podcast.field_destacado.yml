@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_destacado
+    - node.type.podcast
+id: node.podcast.field_destacado
+field_name: field_destacado
+entity_type: node
+bundle: podcast
+label: Destacado
+description: 'Marcar si el podcast debe aparecer destacado'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Sí'
+  off_label: 'No'
+field_type: boolean
